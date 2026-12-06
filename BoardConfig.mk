@@ -177,6 +177,9 @@ TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
 #TW_INCLUDE_CRYPTO_FBE := true
 #TW_INCLUDE_FBE_METADATA_DECRYPT := true
 #TW_USE_FSCRYPT_POLICY := 2
+# twrp_ramdisk (bootable/recovery/prebuilt/Android.mk) always copies system/etc/task_profiles.json,
+# but only requires the module when crypto is on. Build it explicitly.
+TARGET_RECOVERY_DEVICE_MODULES += task_profiles.json
 
 # Debug
 TARGET_USES_LOGD := true
