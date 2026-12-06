@@ -155,11 +155,15 @@ TW_CUSTOM_CPU_POS := 50
 TW_CUSTOM_CLOCK_POS := 450
 TW_CUSTOM_BATTERY_POS := 790
 
-# Display / brightness (stock path from vendor tools; max is unverified, readme says 0..255)
+# Display / brightness (stock sysfs path; max verified on device)
 TW_BRIGHTNESS_PATH := "/sys/class/backlight/sprd_backlight/brightness"
-TW_MAX_BRIGHTNESS := 255
-TW_DEFAULT_BRIGHTNESS := 120
+# sysfs max_brightness on device = 4095
+TW_MAX_BRIGHTNESS := 4095
+TW_DEFAULT_BRIGHTNESS := 1600
 TW_NO_SCREEN_BLANK := true
+
+# USB: own configfs gadget rc (recovery/root/init.recovery.usb.rc), TWRP default is android_usb only
+TW_EXCLUDE_DEFAULT_USB_INIT := true
 
 # Kernel modules
 # vendor_boot ramdisk: init loads modules.load.recovery (stock list, 166 .ko: drm, trusty, ufs, usb, ...).
