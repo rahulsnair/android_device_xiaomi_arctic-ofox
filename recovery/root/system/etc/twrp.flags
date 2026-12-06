@@ -1,0 +1,22 @@
+# Extra TWRP partitions (backup / flash image). Slotted partitions use slotselect.
+# DO NOT add NV / modem / calibration / bootloader partitions here (Workdir docs/SAFETY.md):
+# prodnv, calinv, miscdata, l_fixnv*, l_runtimenv*, persist, splloader, uboot, sml, trustos,
+# teecfg, hypervsior, l_modem, l_*dsp, pm_sys. They are backed up off-device already.
+/boot             emmc  /dev/block/by-name/boot               flags=display="Boot";backup=1;flashimg=1;slotselect
+/init_boot        emmc  /dev/block/by-name/init_boot          flags=display="Init Boot";backup=1;flashimg=1;slotselect
+/vendor_boot      emmc  /dev/block/by-name/vendor_boot        flags=display="Vendor Boot (recovery)";backup=1;flashimg=1;slotselect
+/dtbo             emmc  /dev/block/by-name/dtbo               flags=display="DTBO";backup=1;flashimg=1;slotselect
+/vbmeta           emmc  /dev/block/by-name/vbmeta             flags=display="VBMeta";backup=1;flashimg=1;slotselect
+/vbmeta_system    emmc  /dev/block/by-name/vbmeta_system      flags=display="VBMeta System";backup=1;flashimg=1;slotselect
+/vbmeta_system_ext emmc /dev/block/by-name/vbmeta_system_ext  flags=display="VBMeta System_ext";backup=1;flashimg=1;slotselect
+/vbmeta_vendor    emmc  /dev/block/by-name/vbmeta_vendor      flags=display="VBMeta Vendor";backup=1;flashimg=1;slotselect
+/vbmeta_product   emmc  /dev/block/by-name/vbmeta_product     flags=display="VBMeta Product";backup=1;flashimg=1;slotselect
+/vbmeta_odm       emmc  /dev/block/by-name/vbmeta_odm         flags=display="VBMeta ODM";backup=1;flashimg=1;slotselect
+# super: backup only (no flashimg; a wrong super image bricks Android)
+/super            emmc  /dev/block/by-name/super              flags=display="Super (all logical)";backup=1
+/metadata         f2fs  /dev/block/by-name/metadata           flags=display="Metadata";backup=1
+
+# Removable storage
+/external_sd      auto  /dev/block/mmcblk1p1  /dev/block/mmcblk1  flags=display="MicroSD";storage;wipeingui;removable
+# TODO verify the OTG block device name on the phone (sda..sdc are UFS LUNs)
+#/usb_otg          auto  /dev/block/sdg1       /dev/block/sdg      flags=display="USB OTG";storage;wipeingui;removable

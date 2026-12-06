@@ -1,0 +1,14 @@
+# Redmi A7 Pro (arctic) recovery fstab. Mount options copied from stock /vendor/etc/fstab.arctic.
+# <src>                      <mnt_point>   <type>  <mnt_flags>                                     <fs_mgr_flags>
+system                       /system       erofs   ro                                              wait,slotselect,logical,first_stage_mount
+system_ext                   /system_ext   erofs   ro                                              wait,slotselect,logical,first_stage_mount
+product                      /product      erofs   ro                                              wait,slotselect,logical,first_stage_mount
+vendor                       /vendor       erofs   ro                                              wait,slotselect,logical,first_stage_mount
+odm                          /odm          erofs   ro                                              wait,slotselect,logical,first_stage_mount
+vendor_dlkm                  /vendor_dlkm  erofs   ro                                              wait,slotselect,logical,first_stage_mount
+system_dlkm                  /system_dlkm  erofs   ro                                              wait,slotselect,logical,first_stage_mount
+
+/dev/block/by-name/metadata  /metadata     f2fs    noatime,nosuid,nodev                            wait,check,formattable,first_stage_mount
+/dev/block/by-name/userdata  /data         f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,inline_xattr,inline_data,inlinecrypt,fsync_mode=nobarrier,atgc latemount,wait,check,quota,reservedsize=128M,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption,checkpoint=fs,formattable
+/dev/block/by-name/cache     /cache        f2fs    noatime,nosuid,nodev,discard                    wait,check,formattable
+/dev/block/by-name/misc      /misc         emmc    defaults                                        defaults
