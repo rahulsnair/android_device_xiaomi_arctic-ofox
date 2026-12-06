@@ -129,8 +129,8 @@ PLATFORM_SECURITY_PATCH := 2099-12-31
 VENDOR_SECURITY_PATCH := 2026-03-05
 BOOT_SECURITY_PATCH := 2026-09-01
 
-# SELinux: TWRP runs permissive in bring-up
-BOARD_SEPOLICY_DIRS :=
+# SELinux: recovery domain permissive (sepolicy/recovery/recovery.te); goes into recovery_sepolicy via .vendor
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/recovery
 
 # --- TWRP ---
 TW_THEME := portrait_hdpi

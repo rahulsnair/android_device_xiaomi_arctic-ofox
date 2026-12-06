@@ -1,0 +1,5 @@
+# TWRP bring-up: the recovery domain runs permissive (only goes into the recovery policy
+# of this TWRP-only tree; stock/Lineage Android is not built from here).
+# Needed because init may not setenforce (no "write /sys/fs/selinux/enforce 0") and
+# AOSP's recovery domain rules deny most of what TWRP does (props, /etc copies, binder).
+permissive recovery;
