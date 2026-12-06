@@ -170,10 +170,13 @@ TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
 
 # Crypto (stock: FBE v2 aes-256-xts + metadata encryption, keymint 2.0 + gatekeeper on Trusty)
 # TODO(phase3): the vendor keymint/gatekeeper services must run in recovery before decryption works.
-TW_INCLUDE_CRYPTO := true
-TW_INCLUDE_CRYPTO_FBE := true
-TW_INCLUDE_FBE_METADATA_DECRYPT := true
-TW_USE_FSCRYPT_POLICY := 2
+# DISABLED for now (user decision 2026-12-06): twrp-14.1 libtar needs fscrypt_policy/get_policy_descriptor,
+# which only TeamWin vold android-12.1 has (the vold "[2/2]" change is missing in 14.x). Re-enable after
+# porting that change (needs user approval: synced-source edit).
+#TW_INCLUDE_CRYPTO := true
+#TW_INCLUDE_CRYPTO_FBE := true
+#TW_INCLUDE_FBE_METADATA_DECRYPT := true
+#TW_USE_FSCRYPT_POLICY := 2
 
 # Debug
 TARGET_USES_LOGD := true
