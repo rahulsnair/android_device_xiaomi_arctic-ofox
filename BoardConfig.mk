@@ -10,6 +10,8 @@ DEVICE_PATH := device/xiaomi/arctic
 ALLOW_MISSING_DEPENDENCIES := true
 BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+# TWRP 14.1 crypto links the *-ndk_platform AIDL libs (bootable/recovery/Android.mk, libtar)
+NEED_AIDL_NDK_PLATFORM_BACKEND := true
 
 # Architecture (stock: 2x Cortex-A75 + 6x Cortex-A55; vendor ships 32-bit libs too)
 TARGET_ARCH := arm64
@@ -121,8 +123,8 @@ BOARD_AVB_ENABLE := true
 # We never build or flash vbmeta from this tree.
 
 # Security patch / version (stock, for keymint/decryption later)
-PLATFORM_VERSION := 16
-PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
+# PLATFORM_VERSION is left at the tree default: overriding it to 16 breaks the CTS version check
+# in twrp-14.1. Revisit if keymint needs a matching os_version for decryption.
 PLATFORM_SECURITY_PATCH := 2099-12-31
 VENDOR_SECURITY_PATCH := 2026-03-05
 BOOT_SECURITY_PATCH := 2026-09-01
