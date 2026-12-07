@@ -12,8 +12,7 @@
 /vbmeta_vendor    emmc  /dev/block/by-name/vbmeta_vendor      flags=display="VBMeta Vendor";backup=1;flashimg=1;slotselect
 /vbmeta_product   emmc  /dev/block/by-name/vbmeta_product     flags=display="VBMeta Product";backup=1;flashimg=1;slotselect
 /vbmeta_odm       emmc  /dev/block/by-name/vbmeta_odm         flags=display="VBMeta ODM";backup=1;flashimg=1;slotselect
-# super: backup only (no flashimg; a wrong super image bricks Android)
-/super            emmc  /dev/block/by-name/super              flags=display="Super (all logical)";backup=1
+# super: not listed here; TWRP creates its own /super entry for dynamic partitions (listing it again showed it twice)
 /metadata         f2fs  /dev/block/by-name/metadata           flags=display="Metadata";backup=1
 
 # Removable storage

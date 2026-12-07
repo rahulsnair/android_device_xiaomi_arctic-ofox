@@ -13,3 +13,13 @@ service arctic_set_udc /system/bin/arctic-set-udc.sh
     disabled
     oneshot
     seclabel u:r:recovery:s0
+
+# Flashlight: OrangeFox writes /tmp/flashlight/brightness, the shim forwards it to sprd_flash
+on boot
+    start arctic_torch
+
+service arctic_torch /system/bin/arctic-torch.sh
+    user root
+    group root
+    disabled
+    seclabel u:r:recovery:s0

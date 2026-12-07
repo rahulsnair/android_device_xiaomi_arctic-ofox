@@ -125,7 +125,9 @@ BOARD_AVB_ENABLE := true
 # Security patch / version (stock, for keymint/decryption later)
 # PLATFORM_VERSION is left at the tree default: overriding it to 16 breaks the CTS version check
 # in twrp-14.1. Revisit if keymint needs a matching os_version for decryption.
-PLATFORM_SECURITY_PATCH := 2099-12-31
+# Must equal stock (ro.build.version.security_patch): a newer patch level in recovery can make Trusty keymint
+# "upgrade" key blobs that stock Android then cannot use (bootloop) once decryption is on.
+PLATFORM_SECURITY_PATCH := 2026-09-01
 VENDOR_SECURITY_PATCH := 2026-03-05
 BOOT_SECURITY_PATCH := 2026-09-01
 
@@ -148,6 +150,8 @@ TW_INCLUDE_NTFS_3G := true
 TW_EXCLUDE_APEX := true
 TW_HAS_EDL_MODE := false
 TW_DEVICE_VERSION := arctic
+# Backup folder named after ro.serialno instead of the literal "serialno"
+TW_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
 
 # Status bar: 74 px notch centered (stock cutout x 319..401)
 TW_STATUS_ICONS_ALIGN := center
@@ -162,6 +166,10 @@ TW_MAX_BRIGHTNESS := 4095
 TW_DEFAULT_BRIGHTNESS := 1600
 TW_NO_SCREEN_BLANK := true
 
+# Battery: read /sys/class/power_supply/battery directly. Through the recovery health HAL
+# ("healthd: battery none chg=") the status bar intermittently showed 0% / not charging (orange "!").
+TW_USE_LEGACY_BATTERY_SERVICES := true
+
 # USB: own configfs gadget rc (recovery/root/init.recovery.usb.rc), TWRP default is android_usb only
 TW_EXCLUDE_DEFAULT_USB_INIT := true
 
@@ -169,7 +177,8 @@ TW_EXCLUDE_DEFAULT_USB_INIT := true
 # vendor_boot ramdisk: init loads modules.load.recovery (stock list, 166 .ko: drm, trusty, ufs, usb, ...).
 # Touch (Novatek NT36528A, or Chipone ICNL9916X on the other panel) is only in vendor_dlkm,
 # so TWRP loads it after mounting vendor_dlkm (deps resolved from vendor_dlkm modules.dep).
-TW_LOAD_VENDOR_MODULES := "lct_tp.ko xiaomi_touch.ko novatek_nt36528a_spi_ts.ko chipone_icnl9916x_spi_ts.ko"
+# touch (lct_tp/xiaomi_touch/novatek/chipone) + rear flash chip AW3641 (GPIO, "sprd,flash-aw3641"; only in vendor_dlkm)
+TW_LOAD_VENDOR_MODULES := "lct_tp.ko xiaomi_touch.ko novatek_nt36528a_spi_ts.ko chipone_icnl9916x_spi_ts.ko flash_ic_aw3641.ko"
 TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
 
 # Crypto (stock: FBE v2 aes-256-xts + metadata encryption, keymint 2.0 + gatekeeper on Trusty)
