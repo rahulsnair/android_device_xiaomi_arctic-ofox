@@ -73,9 +73,12 @@ From fastbootd:
     fastboot flash vendor_boot_b vendor_boot.img      # current slot
     fastboot reboot
 
-If the phone no longer boots, fastbootd is gone too (it lives in `vendor_boot`). Then flash `vendor_boot.img` from
-the bootloader (Vol− + Power). That needs an older fastboot that does not hang at `Fetching super`
-(platform-tools 37 hangs).
+If the phone no longer boots, fastbootd is gone too (it lives in `vendor_boot`). Flash `vendor_boot.img` from the
+bootloader (Vol− + Power) with **platform-tools r35.0.2**: version 37 hangs there at `Fetching super`.
+Download: `https://dl.google.com/android/repository/platform-tools_r35.0.2-<linux|windows|darwin>.zip`
+
+    fastboot flash vendor_boot_b vendor_boot.img
+    fastboot reboot
 
 ## Credits
 
