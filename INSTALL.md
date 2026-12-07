@@ -4,22 +4,24 @@ Unofficial build `v0.2-ofox`. Flash at your own risk.
 
 ## Requirements
 
-| | Check |
-|---|---|
-| Redmi A7 Pro (`arctic`) | `adb shell getprop ro.product.device` → `arctic` |
-| Firmware **OS3.0.5.0.WBVINXM** | `adb shell getprop ro.build.version.incremental` → `OS3.0.5.0.WBVINXM` |
-| Unlocked bootloader | orange warning at boot |
-
-**Other firmware: do not flash.** OrangeFox lives in `vendor_boot`, which also holds the kernel modules that
-Android and the recovery load at boot. They must match the kernel of your firmware build, not just the Android version.
-Another region or build is only safe if the `images/vendor_boot.img` of its fastboot ROM has sha256
-`689d627da2560758e4990fcae7f6c9add3de0466a9d21a78c1eeb1028ff07c1f`.
-
-You need:
+- Redmi A7 Pro (`adb shell getprop ro.product.device` → `arctic`), unlocked bootloader
 - [Android platform-tools](https://developer.android.com/tools/releases/platform-tools)
-- `OrangeFox-R12.0-arctic-vendor_boot-20261207-vb14.img`,
-  sha256 `6c823663983b2a70b57094f328d8d21c35f090d0689c501a72fdb774b9435f2c`
-- `images/vendor_boot.img` from the official OS3.0.5.0.WBVINXM fastboot ROM, to go back to stock
+- `images/vendor_boot.img` from the official fastboot ROM of **the firmware on your phone**
+  (`adb shell getprop ro.build.version.incremental`). It is also your way back to stock.
+
+## Get the image for your firmware
+
+OrangeFox lives in `vendor_boot`, which also holds the kernel modules Android boots with. They must come from
+your firmware, so the image is made from your firmware's `vendor_boot.img`:
+
+- **OS3.0.5.0.WBVINXM:** use the prebuilt `OrangeFox-R12.0-arctic-vendor_boot-20261207-vb14-OS3.0.5.0.WBVINXM.img`,
+  sha256 `853f3cf327f105fdb9a0f633aad4e50598c0dd41d159e6e4ff152eb6754b0648`.
+- **Any other firmware:** make it with the patcher (Python 3 and `lz4` needed):
+
+      python3 installer/patch-vendor-boot.py vendor_boot.img -o OrangeFox-vendor_boot.img
+
+  It keeps your firmware's modules, fstab and DTB and replaces only the stock recovery. Only OS3.0.5.0.WBVINXM
+  has been tested: on other firmware, decryption may not work.
 
 ## Install
 
@@ -37,7 +39,7 @@ Flash from **fastbootd**, not from the bootloader. In the bootloader (Vol− + P
 
 3. Flash to the current slot (here `b`):
 
-       fastboot flash vendor_boot_b OrangeFox-R12.0-arctic-vendor_boot-20261207-vb14.img
+       fastboot flash vendor_boot_b OrangeFox-vendor_boot.img      # your image
 
 4. Reboot to Android. Choose **Reboot → Reboot to system** on the phone, or run `fastboot reboot`.
    Don't use `fastboot reboot recovery` here: it only returns to the old recovery, which is still running.

@@ -27,6 +27,7 @@ After changing files outside this tree, delete `out/target/product/arctic/{recov
 
 The built `vendor_boot.img` is not flashed as-is. `obj/PACKAGING/vendor_ramdisk_fragments_intermediates/recovery.cpio.lz4`
 is repacked onto the stock `vendor_boot`, which keeps the stock kernel modules, fstab and DTB.
+`installer/patch-vendor-boot.py` does this for any firmware's `vendor_boot.img` (copy `recovery.cpio.lz4` next to it).
 
 ## Notes
 

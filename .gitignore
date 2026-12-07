@@ -1,1 +1,3 @@
 *.pyc
+installer/recovery.cpio.lz4
+__pycache__/
