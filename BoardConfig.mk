@@ -123,8 +123,9 @@ BOARD_AVB_ENABLE := true
 # We never build or flash vbmeta from this tree.
 
 # Security patch / version (stock, for keymint/decryption later)
-# PLATFORM_VERSION is left at the tree default: overriding it to 16 breaks the CTS version check
-# in twrp-14.1. Revisit if keymint needs a matching os_version for decryption.
+# PLATFORM_VERSION is left at the tree default (prop.default still gets ro.build.version.release=16).
+# OrangeFox's foxstart.sh rewrites it to the vendor release (13) at runtime; arctic-tee-props.sh puts 16 back
+# before keymint starts (keymint reads ro.build.version.release as os_version).
 # Must equal stock (ro.build.version.security_patch): a newer patch level in recovery can make Trusty keymint
 # "upgrade" key blobs that stock Android then cannot use (bootloop) once decryption is on.
 PLATFORM_SECURITY_PATCH := 2026-09-01
@@ -182,14 +183,12 @@ TW_LOAD_VENDOR_MODULES := "lct_tp.ko xiaomi_touch.ko novatek_nt36528a_spi_ts.ko 
 TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
 
 # Crypto (stock: FBE v2 aes-256-xts + metadata encryption, keymint 2.0 + gatekeeper on Trusty)
-# TODO(phase3): the vendor keymint/gatekeeper services must run in recovery before decryption works.
-# DISABLED for now (user decision 2026-12-06): twrp-14.1 libtar needs fscrypt_policy/get_policy_descriptor,
-# which only TeamWin vold android-12.1 has (the vold "[2/2]" change is missing in 14.x). Re-enable after
-# porting that change (needs user approval: synced-source edit).
-#TW_INCLUDE_CRYPTO := true
-#TW_INCLUDE_CRYPTO_FBE := true
-#TW_INCLUDE_FBE_METADATA_DECRYPT := true
-#TW_USE_FSCRYPT_POLICY := 2
+# fox_16.0 vold has the fscrypt_policy change libtar needs (the twrp-14.1 blocker is gone).
+# The stock TEE stack runs from recovery/root (init.recovery.arctic.rc), started when ro.crypto.state=encrypted.
+TW_INCLUDE_CRYPTO := true
+TW_INCLUDE_CRYPTO_FBE := true
+TW_INCLUDE_FBE_METADATA_DECRYPT := true
+TW_USE_FSCRYPT_POLICY := 2
 # twrp_ramdisk (bootable/recovery/prebuilt/Android.mk) always copies system/etc/task_profiles.json,
 # but only requires the module when crypto is on. Build it explicitly.
 TARGET_RECOVERY_DEVICE_MODULES += task_profiles.json

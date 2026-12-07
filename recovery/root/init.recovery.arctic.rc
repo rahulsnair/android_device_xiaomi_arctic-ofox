@@ -23,3 +23,119 @@ service arctic_torch /system/bin/arctic-torch.sh
     group root
     disabled
     seclabel u:r:recovery:s0
+
+# ---------------------------------------------------------------------------------------------------
+# Decryption: stock Unisoc Trusty TEE stack (keymint 2.0 + gatekeeper), same order as stock Android.
+# Binaries/libs from stock vendor (+ VNDK-33 libs the A16 recovery lacks) in recovery/root.
+# SAFETY (user decision 2026-12-07): prodnv is NOT mounted and the prodnv proxy is NOT run
+# (prodnv is on the never-write list). The RPMB proxy (writes RPMB, as Android does every boot)
+# gets /tmp as working dir instead of prodnv/data.
+on property:ro.crypto.state=encrypted
+    wait /dev/trusty-ipc-dev0
+    # same as stock ueventd.rc, in case ueventd skips the legacy /ueventd.arctic.rc path
+    chown system system /dev/trusty-ipc-dev0
+    chmod 0660 /dev/trusty-ipc-dev0
+    chown system system /dev/tshm
+    chmod 0660 /dev/tshm
+    chown system system /dev/rpmb0
+    chmod 0660 /dev/rpmb0
+    mkdir /tmp/sprd_ss 0770 system system
+    start arctic_tee_props
+    start vendor.rpmbproxy
+    start vendor.tee_rpc
+    start vendor.tsupplicant
+    start vendor.sprd.hardware.trusty-service
+    start arctic_data_vendor_wait
+
+on property:ro.crypto.state=encrypted && property:arctic.tee.props_ok=1 && property:init.svc.vendor.tee_rpc=running && property:init.svc.vendor.tsupplicant=running
+    start vendor.keymint-unisoc-2.0
+    start vendor.gatekeeper-1-0
+    start miweaver_hal_service
+
+# Trusty secure storage on /data/vendor (as stock): only once the DE part of /data is readable,
+# and stopped once all users are decrypted so /data can be unmounted.
+on property:arctic.data_vendor.ready=1
+    start vendor.nsproxy
+    start vendor.teensproxy
+
+on property:twrp.all.users.decrypted=true
+    stop vendor.nsproxy
+    stop vendor.teensproxy
+
+service arctic_tee_props /system/bin/arctic-tee-props.sh
+    user root
+    group root
+    disabled
+    seclabel u:r:recovery:s0
+
+service arctic_data_vendor_wait /system/bin/arctic-data-vendor-wait.sh
+    user root
+    group root
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0
+
+# Trusty secure storage on RPMB: the Weaver TA (authsecret) keeps its slots there; without this
+# proxy the TA panics (sprd_rpmb_open_session_async -13) and user 0 can't be decrypted.
+# Not oneshot (stock is): if it exits early (rpmb0 not ready / EACCES) init retries.
+service vendor.rpmbproxy /system/bin/sprdstorageproxyd -f rpmb -d /dev/trusty-ipc-dev0 -p /tmp/sprd_ss
+    group system
+    setenv LD_LIBRARY_PATH /vendor/lib64/vndk33-libbase:/vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.nsproxy /system/bin/sprdstorageproxyd -f ns -d /dev/trusty-ipc-dev0 -p /data/vendor/sprd_ss
+    group system
+    setenv LD_LIBRARY_PATH /vendor/lib64/vndk33-libbase:/vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.teensproxy /system/bin/sprdstorageproxyd -f teens -d /dev/trusty-ipc-dev0 -p /data/vendor/sprd_tee_ss
+    group system
+    setenv LD_LIBRARY_PATH /vendor/lib64/vndk33-libbase:/vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.tee_rpc /system/bin/tee_rpc
+    user system
+    group system
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.tsupplicant /system/bin/tsupplicant odm/firmware vendor/firmware
+    user system
+    group system
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.sprd.hardware.trusty-service /system/bin/vendor.sprd.hardware.trusty-service
+    user system
+    group system
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.keymint-unisoc-2.0 /system/bin/android.hardware.security.keymint@2.0-unisoc.service.trusty
+    user system
+    group system drmrpc
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.gatekeeper-1-0 /system/bin/android.hardware.gatekeeper@1.0-service.trusty
+    user system
+    group system
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+# Weaver (Xiaomi miweaver, stock odm): the synthetic password of user 0 uses it even without a
+# lock screen. Without it the boot-time decryption waits for IWeaver and the GUI doesn't come up.
+service miweaver_hal_service /system/bin/android.hardware.weaver
+    user system
+    group system drmrpc
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
