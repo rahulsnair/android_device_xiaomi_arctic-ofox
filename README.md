@@ -5,7 +5,7 @@ Unisoc T7250 (ums9230), A/B + Virtual A/B, boot header v4 with `init_boot`, **re
 
 Branches: `fox_16.0` = OrangeFox R12.0 (this), `twrp-14.1` = the earlier TWRP 14.1 build (fallback).
 
-## Status (`v0.1-ofox`, build vb12, 2026-12-07)
+## Status (`v0.2-ofox`, build vb14, 2026-12-07)
 
 Tested on one device:
 
@@ -19,7 +19,7 @@ Tested on one device:
 | MicroSD | mounted as `/sdcard1` |
 | USB-OTG | host mode + USB mass storage (kernel verified); mounted as `/usb_otg` "USB-Storage" |
 
-Not tested: restore, flashing ROM zips.
+Not tested: restore, flashing ROM zips (skipped).
 
 ## Source
 - OrangeFox fox_16.0 manifest (`gitlab.com/OrangeFox/Manifest`), synced to `~/android/ofox`.
