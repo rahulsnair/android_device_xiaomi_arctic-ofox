@@ -17,8 +17,9 @@ Tested on one device:
 | fastbootd | slot-aware (stock Unisoc boot control HAL): slot-count 2, current-slot, logical `_b` sizes |
 | Flashlight, vibration, battery, brightness | flashlight via `sprd_flash` shim (AW3641) |
 | MicroSD | mounted as `/sdcard1` |
+| USB-OTG | host mode + USB mass storage (kernel verified); mounted as `/usb_otg` "USB-Storage" |
 
-Not tested: restore, flashing ROM zips, USB-OTG.
+Not tested: restore, flashing ROM zips.
 
 ## Source
 - OrangeFox fox_16.0 manifest (`gitlab.com/OrangeFox/Manifest`), synced to `~/android/ofox`.

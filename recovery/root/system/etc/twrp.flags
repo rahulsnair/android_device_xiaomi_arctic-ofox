@@ -17,5 +17,5 @@
 
 # Removable storage (mount points/names as the OrangeFox maintainer guidelines ask: /sdcard1, /usb_otg "USB-Storage")
 /sdcard1          auto  /dev/block/mmcblk1p1  /dev/block/mmcblk1  flags=display="MicroSD";storage;wipeingui;removable
-# USB-OTG: block device not verified yet (sda..sdc are the UFS LUNs); enable after an OTG test
-#/usb_otg          auto  /dev/block/sdg1       /dev/block/sdg      flags=display="USB-Storage";storage;wipeingui;removable
+# USB-OTG: verified 2026-12-07, a USB stick attaches as sdd (sda..sdc are the UFS LUNs); first partition is mounted
+/usb_otg          auto  /dev/block/sdd1       /dev/block/sdd      flags=display="USB-Storage";storage;wipeingui;removable
