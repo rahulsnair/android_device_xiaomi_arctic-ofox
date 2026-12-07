@@ -139,3 +139,26 @@ service miweaver_hal_service /system/bin/android.hardware.weaver
     setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
     disabled
     seclabel u:r:recovery:s0
+
+# ---------------------------------------------------------------------------------------------------
+# HIDL HALs that need hwservicemanager (on since the framework VINTF manifest, see system/etc/vintf):
+# - health 2.1 (TWRP's, declared by its android.hardware.health@2.1.xml but never started): without it
+#   fastbootd blocks forever in the health lookup and never brings up USB.
+# - boot control (stock Unisoc vendor.sprd.hardware.boot@1.2-service, also serves android.hardware.boot@1.2):
+#   fastbootd needs it for current-slot / slot-aware flashing; writes only on explicit set-active.
+on property:hwservicemanager.ready=true
+    start health-hal-2-1
+    start vendor.sprd.boot-hal-1-2
+
+# TWRP's own android.hardware.boot@1.2-service (boot-hal-1-2) gets lazily started for boot@1.0 before
+# ours registers, loads the same Unisoc impl without VNDK-33 libbase and crash-loops: stop it once ours runs.
+on property:init.svc.vendor.sprd.boot-hal-1-2=running
+    stop boot-hal-1-2
+
+# needs VNDK-33 libbase (android::base::Trim(const std::string&), gone from the A16 libbase)
+service vendor.sprd.boot-hal-1-2 /system/bin/vendor.sprd.hardware.boot@1.2-service
+    user root
+    group root
+    setenv LD_LIBRARY_PATH /vendor/lib64/vndk33-libbase:/vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0

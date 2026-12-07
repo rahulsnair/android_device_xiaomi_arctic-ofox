@@ -69,13 +69,18 @@ on property:sys.usb.config=mtp,adb && property:sys.usb.configfs=1 && property:sy
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
     setprop sys.usb.state ${sys.usb.config}
 
+# fastbootd (AOSP init.usb.configfs.rc order): start fastbootd first, bind the UDC only once it has
+# written its functionfs descriptors (sys.usb.ffs.ready=1). Binding before that fails and the phone
+# never enumerates on USB.
 on property:sys.usb.config=fastboot && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/idProduct 0x4ee0
     write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "fastboot"
     rm /config/usb_gadget/g1/configs/b.1/f1
     rm /config/usb_gadget/g1/configs/b.1/f2
     symlink /config/usb_gadget/g1/functions/ffs.fastboot /config/usb_gadget/g1/configs/b.1/f1
-    write /config/usb_gadget/g1/UDC "none"
-    write /config/usb_gadget/g1/UDC ${sys.usb.controller}
     start fastbootd
+
+on property:sys.usb.config=fastboot && property:sys.usb.configfs=1 && property:sys.usb.ffs.ready=1
+    write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+    setprop sys.usb.state ${sys.usb.config}
 
