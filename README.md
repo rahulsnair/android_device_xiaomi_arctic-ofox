@@ -16,8 +16,9 @@ Tested on one device:
 | Backup (byte-exact vs partitions), Reboot -> System | Android's key blobs are not modified (OrangeFox's vold keeps "upgraded" blobs in /tmp) |
 | fastbootd | slot-aware (stock Unisoc boot control HAL): slot-count 2, current-slot, logical `_b` sizes |
 | Flashlight, vibration, battery, brightness | flashlight via `sprd_flash` shim (AW3641) |
+| MicroSD | mounted as `/sdcard1` |
 
-Not tested: restore, flashing ROM zips, USB-OTG, microSD.
+Not tested: restore, flashing ROM zips, USB-OTG.
 
 ## Source
 - OrangeFox fox_16.0 manifest (`gitlab.com/OrangeFox/Manifest`), synced to `~/android/ofox`.
@@ -30,7 +31,7 @@ Not tested: restore, flashing ROM zips, USB-OTG, microSD.
 cd ~/android/ofox
 export FOX_BUILD_DEVICE=arctic
 source build/envsetup.sh
-lunch twrp_arctic bp2a eng
+lunch twrp_arctic-bp2a-eng
 m vendorbootimage
 ```
 After changing anything outside this tree, delete the recovery staging dirs first

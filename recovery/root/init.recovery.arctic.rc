@@ -1,5 +1,4 @@
-# Device rc for TWRP on arctic (imported by TWRP's init.rc as /init.recovery.${ro.hardware}.rc).
-# Kept minimal on purpose: one change at a time (SAFETY rule 6).
+# Device rc for OrangeFox on arctic (imported by the recovery init.rc as /init.recovery.${ro.hardware}.rc).
 
 # SELinux: init may not setenforce here (denied), so the recovery domain is made permissive
 # in sepolicy/recovery/recovery.te instead.

@@ -27,11 +27,11 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
     # with only the recovery swapped (tools/repack-vendor-boot.sh + compare gate)
     export OF_NO_REFLASH_CURRENT_ORANGEFOX=1
 
-    # Flashlight via shim (recovery/root/system/bin/arctic-torch.sh)
     # Default time zone for fresh OrangeFox settings (the owner's zone; OrangeFox default is CET).
     # Change or drop before publishing builds for others.
     export OF_DEFAULT_TIMEZONE="IST-5:30"
 
+    # Flashlight via shim (recovery/root/system/bin/arctic-torch.sh)
     export OF_FLASHLIGHT_ENABLE=1
     export OF_FL_PATH1=/tmp/flashlight
 

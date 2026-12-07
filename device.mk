@@ -5,7 +5,7 @@
 LOCAL_PATH := device/xiaomi/arctic
 
 # API levels. Stock: ro.product.first_api_level=36, ro.board.first_api_level=33.
-# The twrp-14.1 (Android 14) build only knows levels <= 34, so use the vendor level.
+# The recovery runs on the stock (API 33) vendor, so it uses the vendor level.
 PRODUCT_SHIPPING_API_LEVEL := 33
 BOARD_SHIPPING_API_LEVEL := 33
 
@@ -38,9 +38,8 @@ PRODUCT_PACKAGES += \
     android.hardware.fastboot@1.1-impl-mock \
     fastbootd
 
-# Boot control HAL (stock: vendor.sprd.hardware.boot@1.2-service).
-# TWRP needs it for slot switching; added once we know which build works (stock blob vs AOSP).
-# TODO(phase3): bootctrl in recovery
+# Boot control HAL: the stock vendor.sprd.hardware.boot@1.2-service runs from recovery/root
+# (init.recovery.arctic.rc), so no AOSP bootctrl package here.
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \

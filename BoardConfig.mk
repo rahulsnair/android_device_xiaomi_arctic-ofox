@@ -10,8 +10,6 @@ DEVICE_PATH := device/xiaomi/arctic
 ALLOW_MISSING_DEPENDENCIES := true
 BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
-# TWRP 14.1 crypto links the *-ndk_platform AIDL libs (bootable/recovery/Android.mk, libtar)
-NEED_AIDL_NDK_PLATFORM_BACKEND := true
 
 # Architecture (stock: 2x Cortex-A75 + 6x Cortex-A55; vendor ships 32-bit libs too)
 TARGET_ARCH := arm64
@@ -117,12 +115,10 @@ TARGET_COPY_OUT_SYSTEM_DLKM := system_dlkm
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 
-# AVB: not needed for vendor_boot on an unlocked bootloader
-# (stock init_boot was modified and booted fine, DEVICE.md); verify the same for vendor_boot on first flash.
+# AVB: the unlocked bootloader boots a modified vendor_boot (verified). vbmeta is never built or flashed from this tree.
 BOARD_AVB_ENABLE := true
-# We never build or flash vbmeta from this tree.
 
-# Security patch / version (stock, for keymint/decryption later)
+# Security patch / version (must match stock, keymint/decryption)
 # PLATFORM_VERSION is left at the tree default (prop.default still gets ro.build.version.release=16).
 # OrangeFox's foxstart.sh rewrites it to the vendor release (13) at runtime; arctic-tee-props.sh puts 16 back
 # before keymint starts (keymint reads ro.build.version.release as os_version).
@@ -135,7 +131,7 @@ BOOT_SECURITY_PATCH := 2026-09-01
 # SELinux: recovery domain permissive (sepolicy/recovery/recovery.te); goes into recovery_sepolicy via .vendor
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/recovery
 
-# --- TWRP ---
+# --- TWRP / OrangeFox (FOX_/OF_ variables live in vendorsetup.sh, never in .mk files) ---
 TW_THEME := portrait_hdpi
 TARGET_SCREEN_WIDTH := 720
 TARGET_SCREEN_HEIGHT := 1600
@@ -183,7 +179,6 @@ TW_LOAD_VENDOR_MODULES := "lct_tp.ko xiaomi_touch.ko novatek_nt36528a_spi_ts.ko 
 TW_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
 
 # Crypto (stock: FBE v2 aes-256-xts + metadata encryption, keymint 2.0 + gatekeeper on Trusty)
-# fox_16.0 vold has the fscrypt_policy change libtar needs (the twrp-14.1 blocker is gone).
 # The stock TEE stack runs from recovery/root (init.recovery.arctic.rc), started when ro.crypto.state=encrypted.
 TW_INCLUDE_CRYPTO := true
 TW_INCLUDE_CRYPTO_FBE := true

@@ -15,7 +15,7 @@
 # super: not listed here; TWRP creates its own /super entry for dynamic partitions (listing it again showed it twice)
 /metadata         f2fs  /dev/block/by-name/metadata           flags=display="Metadata";backup=1
 
-# Removable storage
-/external_sd      auto  /dev/block/mmcblk1p1  /dev/block/mmcblk1  flags=display="MicroSD";storage;wipeingui;removable
-# TODO verify the OTG block device name on the phone (sda..sdc are UFS LUNs)
-#/usb_otg          auto  /dev/block/sdg1       /dev/block/sdg      flags=display="USB OTG";storage;wipeingui;removable
+# Removable storage (mount points/names as the OrangeFox maintainer guidelines ask: /sdcard1, /usb_otg "USB-Storage")
+/sdcard1          auto  /dev/block/mmcblk1p1  /dev/block/mmcblk1  flags=display="MicroSD";storage;wipeingui;removable
+# USB-OTG: block device not verified yet (sda..sdc are the UFS LUNs); enable after an OTG test
+#/usb_otg          auto  /dev/block/sdg1       /dev/block/sdg      flags=display="USB-Storage";storage;wipeingui;removable
