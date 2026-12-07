@@ -8,10 +8,8 @@ Installing: [INSTALL.md](INSTALL.md).
 
 ## Source
 
-- OrangeFox `fox_16.0` manifest.
-- `bootable/recovery`: fork `rahulsnair/android_bootable_recovery-ofox`, branch `fox_16.0-arctic`
-  (upstream + [patches](patches/README.md)), via `.repo/local_manifests/arctic.xml`.
-- This tree at `device/xiaomi/arctic`.
+OrangeFox `fox_16.0` manifest plus [local_manifests/arctic.xml](local_manifests/arctic.xml), which adds this tree and
+the `bootable/recovery` fork (upstream + [patches](patches/README.md)).
 
 ## Build
 

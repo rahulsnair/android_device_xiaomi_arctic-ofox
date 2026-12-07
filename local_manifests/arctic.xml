@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copy to .repo/local_manifests/ of an OrangeFox fox_16.0 checkout. -->
+<manifest>
+    <remote name="arctic" fetch="https://github.com/rahulsnair" />
+
+    <remove-project name="bootable/Recovery" />
+    <project path="bootable/recovery" name="android_bootable_recovery-ofox" remote="arctic" revision="fox_16.0-arctic" />
+    <project path="device/xiaomi/arctic" name="android_device_xiaomi_arctic-ofox" remote="arctic" revision="fox_16.0" />
+</manifest>
