@@ -1,4 +1,4 @@
-# OrangeFox device tree: Redmi A7 Pro (arctic)
+# OrangeFox device tree: Xiaomi REDMI A7 Pro / POCO C81 Pro / POCO C81 (arctic)
 
 Unisoc T7250 (ums9230), A/B + Virtual A/B. No recovery partition: the recovery lives in `vendor_boot`.
 Stock firmware OS3.0.5.0.WBVINXM (Android 16, vendor API 33).

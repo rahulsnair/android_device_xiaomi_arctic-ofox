@@ -1,10 +1,10 @@
-# OrangeFox R12.0 for Redmi A7 Pro (arctic): install guide
+# OrangeFox R12.0 for Xiaomi REDMI A7 Pro / POCO C81 Pro / POCO C81 (arctic): install guide
 
 Unofficial build `v0.2-ofox`. Flash at your own risk.
 
 ## Requirements
 
-- Redmi A7 Pro (`adb shell getprop ro.product.device` → `arctic`), unlocked bootloader
+- REDMI A7 Pro, POCO C81 Pro or POCO C81 (`adb shell getprop ro.product.device` → `arctic`), unlocked bootloader
 - [Android platform-tools](https://developer.android.com/tools/releases/platform-tools)
 - `images/vendor_boot.img` from the official fastboot ROM of **the firmware on your phone**
   (`adb shell getprop ro.build.version.incremental`). It is also your way back to stock.
